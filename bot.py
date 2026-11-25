@@ -1,3 +1,7 @@
+# Версія програми: 1.3
+# Дата програми: 25.11.2026
+# Час програми: 15:10
+
 import os
 import re
 import logging
@@ -9,9 +13,11 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
 )
+# Прибираємо зайві інформаційні логи HTTP-запитів httpx
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 # Токен вашого бота
-TOKEN = "9006746049:AAGclepU7o8Isq6x9eOEZvbNc5YYtOEV4aI"
+TOKEN = "8797463153:AAHsiGR8My2MmTELuqcpSQ8pevX9aGgK8CY"
 
 def extract_youtube_id(url: str) -> str:
     """Витягує чистий 11-значний ID відео з будь-якого посилання YouTube."""
@@ -57,5 +63,4 @@ if __name__ == '__main__':
     app.add_handler(CommandHandler("start", start_command))
     app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
     
-    print("Бот запущено і готово до роботи...")
     app.run_polling()
