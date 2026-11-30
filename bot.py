@@ -1,6 +1,6 @@
-# Версія програми: 1.3
-# Дата програми: 25.11.2026
-# Час програми: 15:10
+# Версія програми: 1.4
+# Дата програми: 30.11.2026
+# Час програми: 15:53
 
 import os
 import re
@@ -17,7 +17,7 @@ logging.basicConfig(
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 # Токен вашого бота
-TOKEN = "8797463153:AAHsiGR8My2MmTELuqcpSQ8pevX9aGgK8CY"
+TOKEN = "9168153380:AAFE3neYlXJUUppr9gDdEMB_CMmSk7xG7bI"
 
 def extract_youtube_id(url: str) -> str:
     """Витягує чистий 11-значний ID відео з будь-якого посилання YouTube."""
